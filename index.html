@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Velocity Calculator</title>
+    <style>
+        /* General body styles */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Calculator container */
+        .calculator {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px; /* max width on desktop */
+            box-sizing: border-box;
+        }
+
+        /* Inputs, select, and buttons */
+        input, select, button {
+            padding: 12px;
+            margin: 10px 0;
+            width: 95%;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #1e3c72;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16325c;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #ffd700;
+            font-size: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive adjustments for small screens */
+        @media screen and (max-width: 400px) {
+            .calculator {
+                padding: 20px;
+            }
+            input, select, button {
+                font-size: 14px;
+                padding: 10px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+            h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Velocity Calculator</h2>
+
+    <label for="equation">Choose Equation:</label>
+    <select id="equation" onchange="updateInputs()">
+        <option value="1">v = u + a·t</option>
+        <option value="2">v² = u² + 2·a·s</option>
+    </select>
+
+    <!-- Input order: u → t → s → a -->
+    <input type="number" id="u" placeholder="Initial Velocity (u)">
+    <input type="number" id="t" placeholder="Time (t)">
+    <input type="number" id="s" placeholder="Displacement (s)">
+    <input type="number" id="a" placeholder="Acceleration (a)">
+
+    <button onclick="calculateVelocity()">Calculate v</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+// Show/hide inputs depending on equation
+function updateInputs() {
+    const eq = document.getElementById("equation").value;
+    const tInput = document.getElementById("t");
+    const sInput = document.getElementById("s");
+
+    if(eq === "1") {
+        tInput.classList.remove("hidden");   // show time
+        sInput.classList.add("hidden");      // hide displacement
+        sInput.value = "";                    // clear displacement
+    } else {
+        tInput.classList.add("hidden");      // hide time
+        tInput.value = "";                    // clear time
+        sInput.classList.remove("hidden");   // show displacement
+    }
+}
+
+// Calculate velocity
+function calculateVelocity() {
+    const equation = document.getElementById("equation").value;
+    const u = parseFloat(document.getElementById("u").value);
+    const t = parseFloat(document.getElementById("t").value);
+    const s = parseFloat(document.getElementById("s").value);
+    const a = parseFloat(document.getElementById("a").value);
+
+    let v;
+
+    if (equation === "1") { // v = u + a*t
+        if (isNaN(u) || isNaN(a) || isNaN(t)) {
+            document.getElementById("result").innerText = "Enter u, a, and t.";
+            return;
+        }
+        v = u + (a * t);
+    } else if (equation === "2") { // v² = u² + 2*a*s
+        if (isNaN(u) || isNaN(a) || isNaN(s)) {
+            document.getElementById("result").innerText = "Enter u, a, and s.";
+            return;
+        }
+        v = Math.sqrt(u*u + 2*a*s);
+    }
+
+    document.getElementById("result").innerText = "Final Velocity v = " + v.toFixed(2) + " m/s";
+}
+
+// Initialize input visibility
+updateInputs();
+</script>
+
+</body>
+</html>
